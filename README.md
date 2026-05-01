@@ -31,31 +31,28 @@ La API permite gestionar una lista de videojuegos con las siguientes propiedades
 ## Cómo ejecutar
 
 ### 1. Instalación
+Instala las dependencias necesarias antes de ejecutar cualquier servidor:
 ```bash
 npm install
 ```
 
-### 2. Parte 1: Servidor Nativo (Depurado)
-- **Comando:** `node servidor-corregido.js`
+### 2. Ejecutar el servidor principal (API Express)
+Para iniciar la API de videojuegos (Parte 2):
+```bash
+npm start
+```
+- **Puerto:** 3001
+- **Endpoint principal:** `GET http://localhost:3001/`
+
+### 3. Parte 1: Servidor Nativo (Depurado)
+Si deseas ejecutar el servidor nativo de la primera parte:
+```bash
+node servidor-corregido.js
+```
 - **Puerto:** 3000
 - **Endpoint principal:** `GET http://localhost:3000/api/student`
 
-### 3. Parte 2: API Express (Videojuegos)
-- **Comando:** `node api/index.js`
-- **Puerto:** 3001
-- **Endpoints disponibles:**
-    - `GET /`: Información de la API.
-    - `GET /api/games`: Listar todos los juegos.
-    - `GET /api/games?genre=RPG`: Filtrar por género.
-    - `GET /api/games/:id`: Obtener por ID.
-    - `POST /api/games`: Crear juego (requiere JSON).
-    - `PUT /api/games/:id`: Reemplazar juego.
-    - `PATCH /api/games/:id`: Actualización parcial.
-    - `DELETE /api/games/:id`: Eliminar juego.
-
 ## Guía para Pruebas en Postman
-Para las capturas de pantalla, configurar los requests de la siguiente manera:
-
 1. **GET Listar:** `GET http://localhost:3001/api/games`
 2. **GET Filtrar:** `GET http://localhost:3001/api/games?genre=RPG`
 3. **POST Crear:** `POST http://localhost:3001/api/games`
