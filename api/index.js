@@ -54,6 +54,22 @@ const sendResponse = (res, status, ok, dataOrError) => {
   return res.status(status).json(response);
 };
 
+// ruta informacion
+app.get('/', (req, res) => {
+  sendResponse(res, 200, true, {
+    mensaje: "Bienvenido a la API de Videojuegos",
+    version: "1.0.0",
+    endpoints: [
+      "GET /api/games",
+      "GET /api/games/:id",
+      "POST /api/games",
+      "PUT /api/games/:id",
+      "PATCH /api/games/:id",
+      "DELETE /api/games/:id"
+    ]
+  });
+});
+
 // GET /api/games
 app.get('/api/games', (req, res) => {
   const { genre } = req.query;
