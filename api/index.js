@@ -4,10 +4,10 @@ import crypto from 'crypto';
 const app = express();
 const PORT = process.env.PORT || 3001;
 
-// Middleware for parsing JSON
+// middleware
 app.use(express.json());
 
-// Initial data
+// initial data
 let games = [
   {
     id: crypto.randomUUID(),
@@ -43,7 +43,7 @@ let games = [
   }
 ];
 
-// Helper for consistent responses
+// helper
 const sendResponse = (res, status, ok, dataOrError) => {
   const response = { ok };
   if (ok) {
@@ -54,7 +54,7 @@ const sendResponse = (res, status, ok, dataOrError) => {
   return res.status(status).json(response);
 };
 
-// GET /api/games - List all games with optional genre filter
+// GET /api/games
 app.get('/api/games', (req, res) => {
   const { genre } = req.query;
   let filteredGames = games;
@@ -66,7 +66,7 @@ app.get('/api/games', (req, res) => {
   sendResponse(res, 200, true, filteredGames);
 });
 
-// GET /api/games/:id - Get specific game
+// GET /api/games/:id
 app.get('/api/games/:id', (req, res) => {
   const { id } = req.params;
   const game = games.find(g => g.id === id);
@@ -78,11 +78,11 @@ app.get('/api/games/:id', (req, res) => {
   sendResponse(res, 200, true, game);
 });
 
-// POST /api/games - Create new game
+// POST /api/games
 app.post('/api/games', (req, res) => {
   const { title, genre, platform, releaseYear, rating } = req.body;
 
-  // Basic validation
+  // validation
   if (!title || !genre || !platform || !releaseYear || rating === undefined) {
     return sendResponse(res, 400, false, "Faltan campos obligatorios: title, genre, platform, releaseYear, rating");
   }
@@ -100,7 +100,7 @@ app.post('/api/games', (req, res) => {
   sendResponse(res, 201, true, newGame);
 });
 
-// PUT /api/games/:id - Replace game
+// PUT /api/games/:id
 app.put('/api/games/:id', (req, res) => {
   const { id } = req.params;
   const { title, genre, platform, releaseYear, rating } = req.body;
@@ -118,7 +118,7 @@ app.put('/api/games/:id', (req, res) => {
   sendResponse(res, 200, true, games[index]);
 });
 
-// PATCH /api/games/:id - Partial update
+// PATCH /api/games/:id
 app.patch('/api/games/:id', (req, res) => {
   const { id } = req.params;
   const index = games.findIndex(g => g.id === id);
@@ -128,14 +128,13 @@ app.patch('/api/games/:id', (req, res) => {
   }
 
   const updatedGame = { ...games[index], ...req.body };
-  // Ensure ID doesn't change
   updatedGame.id = id;
 
   games[index] = updatedGame;
   sendResponse(res, 200, true, updatedGame);
 });
 
-// DELETE /api/games/:id - Delete game
+// DELETE /api/games/:id
 app.delete('/api/games/:id', (req, res) => {
   const { id } = req.params;
   const index = games.findIndex(g => g.id === id);
@@ -148,7 +147,7 @@ app.delete('/api/games/:id', (req, res) => {
   sendResponse(res, 200, true, deletedGame[0]);
 });
 
-// 404 Handler
+// 404 handler
 app.use((req, res) => {
   res.status(404).json({
     ok: false,
